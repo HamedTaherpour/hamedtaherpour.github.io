@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Hamed Article Voice'
+  short_description: "Rewrite articles in Hamed's casual, clear voice"
+  default_prompt: 'Use $hamed-article-voice to rewrite this article in my voice. Keep its meaning, technical details, and Markdown intact.'

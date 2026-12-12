@@ -1,0 +1,236 @@
+# =============================================================================
+# Inkfolio — the only file you need to edit to make this site yours.
+# Everything below is plain YAML: text after "#" is a comment, keep the quotes.
+# =============================================================================
+
+site:
+  # Fields may be a single string, or one value per language:
+  #   name: { en: My Site, fa: سایت من }
+  name: Inkfolio # shows in the nav and the browser tab
+  nameFa: Inkfolio # Persian name (used on /fa/ pages)
+  tagline: Write it down, ship it, then write down what happened
+  taglineFa: بنویس، منتشر کن و بعد از آنچه گذشت بنویس
+  description: A bilingual personal blog for writing and sharing ideas.
+  descriptionFa: نمونهٔ سایت Inkfolio؛ قالبی ویرایشی با نوشته‌ها، پژوهش‌ها، پروژه‌ها و ابزارهای کاربردی.
+  url: https://example.com # your domain, no trailing slash (used for canonical + RSS)
+  author: Inkfolio # shows on every article
+  authorFa: Inkfolio
+  greeting: Hey, I'm Inkfolio. # home hero headline
+  greetingFa: سلام، من Inkfolio。
+  avatar: /avatar.png # shown on the home hero and About (friends list has its own avatar)
+  email: hello@example.com # optional, only used in the footer if set
+  telegram: '' # e.g. https://t.me/yourchannel — shown on the newsletter page
+  defaultLanguage: en # en → / is English, fa pages at /fa/
+  showLanguageSwitcher: true # set to false for a single-language site
+
+# -----------------------------------------------------------------------------
+# Top navigation. A plain item has `href`; an item with `items` becomes a
+# dropdown (same markup as the original site). labelFa is optional — omit it
+# and the item stays out of the Persian navigation instead of 404ing.
+# -----------------------------------------------------------------------------
+nav:
+  # Each entry is a key plus a link: labels come from the UI dictionary in
+  # every available language, so nothing needs translating by hand. To use your
+  # own wording instead, write name: { en: ..., fa: ..., fa: ... }.
+  - key: weekly
+    label: Weekly
+    labelFa: هفتگی
+    href: /weekly/
+  - label: Research
+    labelFa: پژوهش
+    href: /research/
+  - label: Docs
+    labelFa: مستندات
+    href: /docs/
+  - label: Posts
+    labelFa: نوشته‌ها
+    href: /posts/
+  - label: Categories
+    labelFa: دسته‌بندی‌ها
+    href: /categories/
+  - label: Projects
+    labelFa: پروژه‌ها
+    href: /projects/
+  - label: About
+    labelFa: درباره
+    href: /about/
+  - label: More
+    labelFa: بیشتر
+    items:
+      - label: Nav
+        labelFa: پیوندها
+        href: /nav/
+        sub: Bookmarks I reopen
+        subFa: پیوندهایی که مرتب بازمی‌کنم
+      - label: Friends
+        labelFa: دوستان
+        href: /friends/
+        sub: Sites worth reading
+        subFa: سایت‌هایی برای خواندن
+      - label: MCP
+        labelFa: MCP
+        href: /mcp/
+        sub: Connect your agent
+        subFa: اتصال مستقیم عامل هوش مصنوعی به سایت
+
+# -----------------------------------------------------------------------------
+# Social links in the footer.
+# -----------------------------------------------------------------------------
+social:
+  - label: GitHub
+    href: https://github.com/respectevery01/inkfolio
+    icon: github
+  - label: Email
+    href: mailto:hello@example.com
+    icon: email
+
+# Footer columns. Three columns, same layout as the original site.
+footerColumns:
+  - title: Writing
+    titleFa: نوشتن
+    links:
+      - { label: Weekly, labelFa: هفتگی, href: /weekly/ }
+      - { label: Posts, labelFa: نوشته‌ها, href: /posts/ }
+      - { label: Docs, labelFa: مستندات, href: /docs/ }
+      - { label: Research, labelFa: پژوهش, href: /research/ }
+  - title: Build
+    titleFa: ساخت
+    links:
+      - { label: Projects, labelFa: پروژه‌ها, href: /projects/ }
+      - { label: Nav, labelFa: پیوندها, href: /nav/ }
+  - title: Me
+    titleFa: من
+    links:
+      - { label: About, labelFa: درباره, href: /about/ }
+      - { label: Newsletter, labelFa: عضویت, href: /newsletter/ }
+      - { label: Friends, labelFa: دوستان, href: /friends/ }
+
+# -----------------------------------------------------------------------------
+# Look and feel.
+# -----------------------------------------------------------------------------
+theme:
+  defaultMode: auto # auto | light | dark
+  radius: 0.45rem
+
+# -----------------------------------------------------------------------------
+# Analytics — Umami is optional and disabled by default. Nothing loads until you
+# add your own values; there is no tracking
+# script in the theme otherwise.
+#
+#   umami   — self-hosted or cloud. Needs the script URL and the website id.
+# -----------------------------------------------------------------------------
+analytics:
+  umami:
+    enabled: false
+    scriptUrl: https://analytics.example.com/script.js
+    websiteId: ''
+# -----------------------------------------------------------------------------
+# SEO defaults. Per-page titles and descriptions come from the Markdown files;
+# these are the fallbacks and the shared metadata.
+# -----------------------------------------------------------------------------
+seo:
+  titleTemplate: '{title} — Your Name' # set to "{title}" to drop the suffix
+  defaultDescription: A bilingual personal blog for writing and sharing ideas.
+  twitterHandle: '' # without the @, e.g. "yourname"
+  locale: en_US
+  localeFa: fa_IR
+  keywords: [astro, blog, theme, editorial, bilingual]
+  # structured data (WebSite + Person + BlogPosting). Turn off if you already
+  # inject your own JSON-LD elsewhere.
+  structuredData: true
+  robots: index,follow
+
+# -----------------------------------------------------------------------------
+# MCP page — on in this demo. Set `enabled: false` to hide it: the page becomes
+# noindex and the nav entry disappears. Everything here is plain YAML, so
+# sources and tools are edited without touching code.
+# -----------------------------------------------------------------------------
+mcp:
+  enabled: true
+  endpoint: '' # empty = https://<your domain>/mcp
+  name: Inkfolio MCP
+  sources:
+    - host: your-site.com
+      items: 42
+      desc:
+        en: Articles and notes, English and Persian
+        fa: نوشته‌ها و یادداشت‌ها به انگلیسی و فارسی
+    - host: second-site.com
+      items: 18
+      desc:
+        en: Docs and release notes
+        fa: مستندات و گزارش تغییرات
+  tools:
+    - name: list_sources
+      args: ''
+      desc:
+        en: Every connected source with its item count.
+        fa: فهرست منابع متصل و تعداد مدخل‌های هرکدام.
+    - name: search
+      args: query, source?
+      desc:
+        en: Keyword search across all sources. Start here.
+        fa: برای جست‌وجوی میان منابع از اینجا شروع کنید.
+    - name: read
+      args: source, id
+      desc:
+        en: Full text of one item as markdown, with metadata.
+        fa: دریافت متن کامل یک مورد همراه فراداده.
+
+# -----------------------------------------------------------------------------
+# Footer. Copyright line, the author, and a link back to your site.
+# -----------------------------------------------------------------------------
+footer:
+  copyright: '© {year} {name}' # {year} and {name} are filled in
+  copyrightFa: '© {year} {name}'
+  copyrightName: Inkfolio # fills {name} and the default line
+  text: '' # free text after the copyright
+  textFa: ''
+  authorUrl: https://jask.dev # the author line links back here
+  authorLabel: jask.dev
+  credit:
+    show: true
+    label: Powered by Inkfolio
+    labelFa: ساخته‌شده با Inkfolio
+    href: https://github.com/respectevery01/inkfolio
+  # Wide illustration above the footer columns. 1600×529 WebP, two files so the
+  # drawing can differ per theme. Replace the files in public/footer/ — same
+  # names, same size — and nothing else needs to change. Set art to "" to drop it.
+  artLight: /footer/footer-light.webp
+  artDark: /footer/footer-dark.webp
+
+# -----------------------------------------------------------------------------
+# Languages. Turn the whole thing off for a single-language site: routes for the
+# other languages are not built, the switcher disappears and hreflang is left
+# out entirely. `languages` decides what is published; `defaultLanguage` is what
+# a reader with no preference (and every crawler) lands on.
+# -----------------------------------------------------------------------------
+i18n:
+  enabled: true
+  defaultLanguage: en # en | fa
+  languages: [en, fa]
+  detectBrowserLanguage: false # true = first visit follows Accept-Language
+
+# About page — see docs/configuration/about.md. Strings are plain or
+# { en, fa }; intro accepts paragraphs and lists, item text is inline.
+about:
+  intro:
+    en: |
+      **Your name** — what you do, in a sentence.
+
+      A second paragraph. [Links](https://your-domain.com) and `code` work.
+    fa: |
+      **نام شما** — در یک جمله بگویید چه می‌کنید.
+
+      پاراگراف دوم. از [پیوند](https://your-domain.com) و `کد` هم می‌توانید استفاده کنید。
+  expertise:
+    - icon: search
+      title: { en: What you do, fa: تخصص‌های شما }
+      text: { en: One line of detail, fa: توضیح کوتاه }
+  stack:
+    - { icon: globe, label: Astro, note: { en: site framework, fa: چارچوب سایت } }
+  journey:
+    - icon: tag
+      version: v1.0.0
+      when: 2026-11
+      what: { en: First release, fa: نسخهٔ نخست }

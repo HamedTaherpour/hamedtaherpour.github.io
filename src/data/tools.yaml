@@ -1,0 +1,62 @@
+- id: frontend
+  en: Frontend
+  fa: فرانت‌اند
+  note:
+    en: The tools and technologies I work with most right now.
+    fa: فناوری‌هایی که این روزها بیشتر باهاشون کار می‌کنم.
+  links:
+    - name: React
+      url: https://react.dev
+      note: { en: UI library, fa: کتابخانهٔ رابط کاربری }
+    - name: Next.js
+      url: https://nextjs.org
+      note: { en: React framework, fa: فریم‌ورک React }
+    - name: TypeScript
+      url: https://www.typescriptlang.org
+      note: { en: JavaScript with types, fa: جاوااسکریپت با نوع‌دهی }
+    - name: JavaScript
+      url: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+      note: { en: The language behind the web, fa: زبان اصلی وب }
+    - name: HTML & CSS
+      url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+      note: { en: The building blocks of the web, fa: پایه‌های ساخت صفحه‌های وب }
+
+- id: shopify
+  en: Shopify apps
+  fa: اپلیکیشن‌های Shopify
+  note:
+    en: What I work with at Discount Mixer.
+    fa: چیزهایی که در Discount Mixer باهاشون کار می‌کنم.
+  links:
+    - name: Shopify Dev
+      url: https://shopify.dev
+      note: { en: Shopify app development, fa: توسعهٔ اپلیکیشن Shopify }
+    - name: Remix
+      url: https://remix.run
+      note: { en: Framework for Shopify apps, fa: فریم‌ورک اپلیکیشن‌های Shopify }
+    - name: Liquid
+      url: https://shopify.github.io/liquid
+      note: { en: Shopify’s template language, fa: زبان قالب‌نویسی Shopify }
+    - name: GraphQL
+      url: https://graphql.org
+      note: { en: API query language, fa: زبان پرس‌وجوی API }
+    - name: REST API
+      url: https://shopify.dev/docs/api
+      note: { en: Shopify API documentation, fa: مستندات APIهای Shopify }
+
+- id: ai-tools
+  en: AI coding tools
+  fa: ابزارهای هوش مصنوعی
+  note:
+    en: Tools I’m exploring in my day-to-day development workflow.
+    fa: ابزارهایی که دارم در روند روزمرهٔ توسعه بررسی می‌کنم.
+  links:
+    - name: Codex
+      url: https://openai.com/codex
+      note: { en: OpenAI coding agent, fa: عامل برنامه‌نویسی OpenAI }
+    - name: Claude
+      url: https://claude.ai
+      note: { en: AI assistant, fa: دستیار هوش مصنوعی }
+    - name: Cursor
+      url: https://cursor.com
+      note: { en: AI-powered code editor, fa: ویرایشگر کد با هوش مصنوعی }

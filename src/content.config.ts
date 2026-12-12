@@ -1,56 +1,46 @@
-import { glob } from 'astro/loaders'
-import { defineCollection } from 'astro:content'
-import { z } from 'astro/zod'
-import { POSTS_CONFIG } from '~/config'
-import type { CoverLayout, PostType } from '~/types'
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+/**
+ * Two collections, one per language. Files pair by filename:
+ *   src/content/posts/hello.md  ⇄  src/content/posts-fa/hello.md (mock Persian route content)
+ * Paired files get a language switcher link; unpaired ones do not.
+ */
+const postSchema = ({ defaultLang }: { defaultLang?: 'en' | 'fa' } = {}) =>
+  z.object({
+    title: z.string(),
+    description: z.string().default(''),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    categories: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    /** show the sticky table of contents on wide screens (on by default) */
+    /** optional cover image, shown on the list and at the top of the article */
+    cover: z.string().optional(),
+    /** pin to the top of the archive; lower numbers come first */
+    pinned: z.number().optional(),
+    coverAlt: z.string().optional(),
+    toc: z.boolean().default(true),
+    lang: z.enum(['en', 'fa']).default(defaultLang ?? 'en'),
+  });
 
 const posts = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/posts',
-  }),
-  schema: ({ image }) =>
-    z
-      .object({
-        title: z.string(),
-        description: z.string(),
-        pubDate: z.date(),
-        tags: z.array(z.string()).optional(),
-        updatedDate: z.date().optional(),
-        author: z.string().default(POSTS_CONFIG.author),
-        cover: image().optional(),
-        ogImage: image().optional(),
-        recommend: z.boolean().default(false),
-        postType: z.custom<PostType>().optional(),
-        coverLayout: z.custom<CoverLayout>().optional(),
-        pinned: z.boolean().default(false),
-        draft: z.boolean().default(false),
-        license: z.string().optional(),
-      })
-      .transform((data) => ({
-        ...data,
-        ogImage: POSTS_CONFIG.ogImageUseCover && data.cover ? data.cover : data.ogImage,
-      })),
-})
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: postSchema({ defaultLang: 'en' }),
+});
 
-const projects = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/projects',
-  }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      description: z.string(),
-      githubUrl: z.string(),
-      website: z.string(),
-      type: z.string(),
-      icon: image().optional(),
-      imageClass: z.string().optional(),
-      star: z.number(),
-      fork: z.number(),
-      draft: z.boolean().default(false),
-    }),
-})
+const postsFa = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts-fa' }),
+  schema: postSchema({ defaultLang: 'fa' }),
+});
 
-export const collections = { posts, projects }
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(''),
+  }),
+});
+
+export const collections = { posts, postsFa, pages };

@@ -1,0 +1,243 @@
+# =============================================================================
+# Hamed Taherpour — site configuration.
+# Everything below is plain YAML: text after "#" is a comment, keep the quotes.
+# =============================================================================
+
+site:
+  name: Hamed Taherpour # shows in the nav and the browser tab
+  nameFa: حامد طاهری‌پور # Persian name (used on /fa/ pages)
+  tagline: Frontend developer working on Shopify apps
+  taglineFa: توسعه‌دهندهٔ فرانت‌اند، مشغول توسعهٔ اپ‌های Shopify
+  description: Notes from a frontend developer working on Shopify apps.
+  descriptionFa: یادداشت‌های یک توسعه‌دهندهٔ فرانت‌اند که روی اپلیکیشن‌های Shopify کار می‌کند.
+  homeIntro: |
+    I’m a frontend developer currently working on Shopify app development. This is where I try to share the things I learn and read, in my own words.
+  homeIntroFa: |
+    من یه توسعه‌دهندهٔ فرانت‌اند هستم و در حال حاضر روی توسعهٔ اپلیکیشن‌های Shopify کار می‌کنم. اینجا سعی می‌کنم چیزهایی رو که یاد می‌گیرم یا می‌خونم، با زبان خودم بنویسم.
+  url: https://hamedtaherpour.github.io # your domain, no trailing slash (used for canonical + RSS)
+  author: Hamed Taherpour # shows on every article
+  authorFa: حامد طاهری‌پور
+  greeting: Hey, I'm Hamed. # home hero headline
+  greetingFa: سلام، من حامدم.
+  avatar: /avatar.png # shown on the home hero and About (friends list has its own avatar)
+  email: dev.hamedt@gmail.com # optional, only used in the footer if set
+  defaultLanguage: en # en → / is English, fa pages at /fa/
+  showLanguageSwitcher: true # set to false for a single-language site
+
+# -----------------------------------------------------------------------------
+# Top navigation. A plain item has `href`; an item with `items` becomes a
+# dropdown (same markup as the original site). labelFa is optional — omit it
+# and the item stays out of the Persian navigation instead of 404ing.
+# -----------------------------------------------------------------------------
+nav:
+  - label: Home
+    labelFa: خانه
+    href: /
+  # Each entry is a key plus a link: labels come from the UI dictionary in
+  # every available language, so nothing needs translating by hand. To use your
+  # own wording instead, write name: { en: ..., fa: ..., fa: ... }.
+  - label: Posts
+    labelFa: نوشته‌ها
+    href: /posts/
+  - label: Categories
+    labelFa: دسته‌بندی‌ها
+    href: /categories/
+  - label: About
+    labelFa: درباره
+    href: /about/
+  # Friends page is available at /friends/; its navigation link is intentionally disabled for now.
+
+# -----------------------------------------------------------------------------
+# Social links in the footer.
+# -----------------------------------------------------------------------------
+social:
+  - label: GitHub
+    href: https://github.com/HamedTaherpour
+    icon: github
+  - label: Telegram
+    href: https://t.me/HamedTaherpour
+    icon: telegram
+  - label: LinkedIn
+    href: https://www.linkedin.com/in/hamed-taherpour-6a8558200/
+    icon: linkedin
+  - label: Email
+    href: mailto:dev.hamedt@gmail.com
+    icon: email
+
+# Footer columns. Three columns, same layout as the original site.
+footerColumns:
+  - title: Writing
+    titleFa: نوشتن
+    links:
+      - { label: Posts, labelFa: نوشته‌ها, href: /posts/ }
+  - title: Build
+    titleFa: ساخت
+    links:
+      - { label: My stack, labelFa: چیزهایی که باهاشون کار می‌کنم, href: /nav/ }
+  - title: Me
+    titleFa: من
+    links:
+      - { label: About, labelFa: درباره, href: /about/ }
+      # - { label: Friends, labelFa: دوستان, href: /friends/ }
+
+# -----------------------------------------------------------------------------
+# Look and feel.
+# -----------------------------------------------------------------------------
+theme:
+  defaultMode: auto # auto | light | dark
+  radius: 0.45rem
+
+# -----------------------------------------------------------------------------
+# Analytics — Umami is optional and disabled by default. Nothing loads until you
+# add your own values; there is no tracking
+# script in the theme otherwise.
+#
+#   umami   — self-hosted or cloud. Needs the script URL and the website id.
+# -----------------------------------------------------------------------------
+analytics:
+  umami:
+    enabled: false
+    scriptUrl: https://analytics.example.com/script.js
+    websiteId: ''
+# -----------------------------------------------------------------------------
+# SEO defaults. Per-page titles and descriptions come from the Markdown files;
+# these are the fallbacks and the shared metadata.
+# -----------------------------------------------------------------------------
+seo:
+  titleTemplate: '{title} — Hamed Taherpour' # set to "{title}" to drop the suffix
+  defaultDescription: یادداشت‌ها و نوشته‌های حامد طاهری‌پور دربارهٔ توسعهٔ فرانت‌اند.
+  twitterHandle: '' # without the @, e.g. "yourname"
+  locale: en_US
+  localeFa: fa_IR
+  keywords: [astro, blog, theme, editorial, bilingual]
+  # structured data (WebSite + Person + BlogPosting). Turn off if you already
+  # inject your own JSON-LD elsewhere.
+  structuredData: true
+  robots: index,follow
+
+# -----------------------------------------------------------------------------
+# MCP page — on in this demo. Set `enabled: false` to hide it: the page becomes
+# noindex and the nav entry disappears. Everything here is plain YAML, so
+# sources and tools are edited without touching code.
+# -----------------------------------------------------------------------------
+mcp:
+  enabled: true
+  endpoint: '' # empty = https://<your domain>/mcp
+  name: Hamed Taherpour MCP
+  sources:
+    - host: hamedtaherpour.github.io
+      desc:
+        en: Blog posts and notes, in English and Persian
+        fa: نوشته‌ها و یادداشت‌ها به فارسی و انگلیسی
+    - host: github.com/HamedTaherpour
+      desc:
+        en: My public GitHub profile and repositories
+        fa: پروفایل GitHub و مخزن‌های عمومی من
+  tools:
+    - name: list_sources
+      args: ''
+      desc:
+        en: Every connected source with its item count.
+        fa: فهرست منابع متصل و تعداد مدخل‌های هرکدام.
+    - name: search
+      args: query, source?
+      desc:
+        en: Keyword search across all sources. Start here.
+        fa: برای جست‌وجوی میان منابع از اینجا شروع کنید.
+    - name: read
+      args: source, id
+      desc:
+        en: Full text of one item as markdown, with metadata.
+        fa: دریافت متن کامل یک مورد همراه فراداده.
+
+# -----------------------------------------------------------------------------
+# Footer. Copyright line, the author, and a link back to your site.
+# -----------------------------------------------------------------------------
+footer:
+  # {year} and {name} are replaced. Leave empty for "© {year} {copyrightName}".
+  copyright: '© {year} {name}'
+  copyrightFa: '© {year} {name}'
+  copyrightName: Hamed Taherpour # fills {name} and the default line
+  copyrightNameFa: حامد طاهری‌پور
+  text: '' # free text after the copyright, e.g. a license note
+  textFa: ''
+  authorUrl: https://hamedtaherpour.github.io # the author line links back here
+  authorLabel: hamedtaherpour.github.io
+  # Kept, but deliberately quiet: 11px, muted, under everything else.
+  credit:
+    show: true
+    label: Powered by Inkfolio
+    labelFa: ساخته‌شده با Inkfolio
+    href: https://github.com/respectevery01/inkfolio
+  # Wide illustration above the footer columns. 1600×529 WebP, two files so the
+  # drawing can differ per theme. Replace the files in public/footer/ — same
+  # names, same size — and nothing else needs to change. Set art to "" to drop it.
+  artLight: /footer/footer-light.webp
+  artDark: /footer/footer-dark.webp
+
+# -----------------------------------------------------------------------------
+# Languages. Turn the whole thing off for a single-language site: routes for the
+# other languages are not built, the switcher disappears and hreflang is left
+# out entirely. `languages` decides what is published; `defaultLanguage` is what
+# a reader with no preference (and every crawler) lands on.
+# -----------------------------------------------------------------------------
+i18n:
+  enabled: true
+  defaultLanguage: en # en | fa
+  languages: [en, fa]
+  detectBrowserLanguage: false # true = first visit follows Accept-Language
+
+# -----------------------------------------------------------------------------
+# Cover images on posts. `list` shows them on the archive, `article` shows them
+# at the top of the post. Turn one off without touching any template.
+# -----------------------------------------------------------------------------
+covers:
+  list: true
+  article: true
+
+# -----------------------------------------------------------------------------
+# Icons. Default is the bundled Font Awesome. To use an Alibaba Iconfont project
+# instead, set mode: iconfont and paste the symbol JS from your project page
+# (at.alicdn.com/t/c/font_xxx.js). The script is loaded in the head, so icons
+# marked up as <svg class="icon"><use href="#icon-name"/></svg> resolve.
+# -----------------------------------------------------------------------------
+icons:
+  mode: fontawesome # fontawesome | iconfont
+  iconfont:
+    jsUrl: '' # e.g. //at.alicdn.com/t/c/font_1234567_abcdef.js
+    prefix: icon # symbol prefix in that project
+
+# -----------------------------------------------------------------------------
+# About page. Every string may be plain or keyed by language; values marked
+# "markdown" accept **bold**, *italic*, `code`, [links](url), - lists and blank-
+# line paragraphs. Rendered without a Markdown dependency, no raw HTML.
+# -----------------------------------------------------------------------------
+about:
+  intro:
+    en: |
+      **Hey, I’m Hamed.** I started out with native Android development and later moved to the web. I’ve worked with React and Next.js on the frontend. Now I’m part of the team at [Discount Mixer](https://discount-mixer.com/), working on Shopify app development.
+    fa: |
+      **سلام، من حامدم.** با توسعهٔ اندروید شروع کردم و بعد کم‌کم اومدم سمت وب. توی فرانت‌اند با React و Next.js کار کردم. الان توی تیم [Discount Mixer](https://discount-mixer.com/) روی توسعهٔ اپلیکیشن‌های Shopify کار می‌کنم.
+
+  expertise:
+    - icon: code
+      title: { en: Frontend development, fa: توسعهٔ فرانت‌اند }
+      text:
+        en: React, Next.js, TypeScript, JavaScript, HTML, and CSS. This is where most of my work is right now.
+        fa: React، Next.js، TypeScript، JavaScript، HTML و CSS؛ بیشتر کارم فعلاً همین‌جاست.
+    - icon: box
+      title: { en: Shopify apps, fa: اپلیکیشن‌های Shopify }
+      text:
+        en: I work on Shopify app development at Discount Mixer.
+        fa: در Discount Mixer روی توسعهٔ اپلیکیشن‌های Shopify کار می‌کنم.
+    - icon: robot
+      title: { en: AI-assisted development, fa: توسعه با کمک هوش مصنوعی }
+      text:
+        en: I’m exploring how Codex, Claude, and Cursor fit into everyday development, from planning through code review.
+        fa: دارم بررسی می‌کنم ابزارهایی مثل Codex، Claude و Cursor چطور می‌تونن توی کارهای روزمرهٔ توسعه، از برنامه‌ریزی تا بازبینی کد، کمکم کنن.
+
+  stack:
+    - { icon: react, label: React, note: { en: frontend UI, fa: رابط کاربری فرانت‌اند } }
+    - { icon: code, label: Next.js, note: { en: React framework, fa: فریم‌ورک React } }
+    - { icon: js, label: TypeScript, note: { en: typed JavaScript, fa: جاوااسکریپت نوع‌دار } }
+    - { icon: box, label: Shopify + Remix, note: { en: app development, fa: توسعهٔ اپلیکیشن } }

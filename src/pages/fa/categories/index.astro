@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import TaxonomyIndex from '../../../components/TaxonomyIndex.astro';
+import { resolveCover } from '../../../lib/covers';
+
+const entries = (await getCollection('postsFa')) as any[];
+
+const counts = new Map<string, number>();
+const covers = new Map<string, string>();
+for (const post of entries) {
+  for (const term of post.data.categories ?? []) {
+    counts.set(term, (counts.get(term) ?? 0) + 1);
+    const cover = resolveCover(post.id, post.data.cover);
+    if (cover && !covers.has(term)) covers.set(term, cover);
+  }
+}
+const terms = [...counts.entries()]
+  .map(([name, count]) => ({ name, count, cover: covers.get(name) }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+const cloudCounts = new Map<string, number>();
+for (const post of entries) {
+  for (const tag of post.data.tags ?? []) cloudCounts.set(tag, (cloudCounts.get(tag) ?? 0) + 1);
+}
+const cloud = [...cloudCounts.entries()]
+  .map(([name, count]) => ({ name, count }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+---
+
+<TaxonomyIndex lang="fa" kind="categories" terms={terms} cloud={cloud} alt="/categories/" />

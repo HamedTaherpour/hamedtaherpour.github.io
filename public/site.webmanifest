@@ -1,0 +1,10 @@
+{
+  "name": "Hamed Taherpour",
+  "short_name": "Hamed",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#f7f7f5",
+  "theme_color": "#61d095"
+}
